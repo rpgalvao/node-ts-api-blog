@@ -1,0 +1,115 @@
+Resources:
+- Post:
+-- id int
+-- slug
+-- status enum PUBLISHED | DRAFT @default(DRAFT)
+-- title
+-- body
+-- createdAt @default(now())
+-- updatedAt?
+-- cover
+-- authorId
+-- tags
+
+- User:
+-- id int
+-- status boolean @default(true)
+-- name
+-- email @unique
+-- password
+
+Endpoints
+
+- GET /posts (Listagem dos posts com paginação)
+-- Requisição:
+--- Querystring: ?page=4
+-- Resposta: {
+    posts: [
+        { id, title, createdAt, cover, authorName, tags, slug }
+    ],
+    page: 1
+}
+
+- GET /posts/:slug (Listar um post específico)
+-- Resposta: {
+    post: { id, title, createdAt, cover, authorName, tags, body, slug }
+}
+
+- GET /posts/:related (Listar posts relacionados = tags similares)
+-- Resposta: {
+    posts: [
+        { id, title, createdAt, cover, authorName, tags, slug }
+    ]
+}
+
+- POST /auth/signup (Cadastro)
+-- Requisição:
+--- Body: { name, email, password }
+-- Resposta: 201
+{
+    user: { id, name, email },
+    token: 'acbd'
+}
+
+- POST /auth/signin (Login)
+-- Requisição: 
+--- Body: { email, password }
+-- Resposta:
+{
+    user: { id, name, email },
+    token: 'abcd'
+}
+
+- POST /auth/validate (Validar JWT)
+-- Requisição:
+--- Header Authorization: Bearer abcd
+-- Resposta:
+{
+    user: { id, name, email }
+}
+
+- GET /admin/posts (Listar os posts do usuário)
+-- Requisição:
+--- Header Authorization: Bearer abcd
+-- Resposta: {
+    posts: [
+            { id, title, createdAt, cover, authorName, tags, slug }
+        ],
+        page: 1
+    }
+
+- GET /admin/posts/:slug (Listar um post específico)
+-- Requisição:
+--- Header Authorization: Bearer abcd
+-- Resposta:
+{
+    post: { id, title, createdAt, cover, authorName, tags, body, slug }
+}
+
+-POST /admin/posts (Inserir um novo post)
+-- Requisição:
+--- FormData multipart/form-data
+--- Header Authorization: Bearer abcd
+--- Body: { status, title, tags, body, cover: FILE }
+-- Respost: 201
+{
+    post: { id, status, title, createdAt, cover, authorName, tags, slug }
+}
+
+PUT /admin/posts/:slug (Editar um post)
+-- Requisição:
+--- FormData multipart/form-data
+--- Header Authorization: Bearer abcd
+--- Body: { status, title, tags, body, cover: FILE }
+-- Respost:
+{
+    post: { id, status, title, createdAt, cover, authorName, tags, slug }
+}
+
+DELETE /admin/posts/:slug (Deletar um post)
+-- Requisição:
+--- Header Authorization: Bearer abcd
+-- Respost:
+{
+    error: null
+}
